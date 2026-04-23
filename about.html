@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Kim Mirae</title>
+    <style>
+        /* 기본 스타일 (index.html과 일관성 유지) */
+        :root {
+            --bg-color: #0a0a0a;
+            --point-color: #808b4e; /* 올리브색 포인트 */
+            --text-color: #ffffff;
+            --sub-text: #b0b0b0;
+            --card-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Pretendard', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 네비게이션 바 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--point-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--sub-text);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-color);
+        }
+
+        /* 현재 페이지 표시 (About) */
+        .nav-links a.active {
+            color: var(--point-color);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--point-color);
+        }
+
+        /* 메인 컨텐츠 컨테이너 */
+        .container {
+            max-width: 1000px;
+            margin: 150px auto 100px;
+            padding: 0 20px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        h2 span {
+            color: var(--point-color);
+        }
+
+        /* 스킬 섹션 */
+        .skills-section {
+            margin-bottom: 100px;
+            text-align: center;
+        }
+
+        .skill-container {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .skill-bar-bg {
+            width: 100%;
+            height: 8px;
+            background-color: #333;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            width: 0%; /* 초기값 0% */
+            height: 100%;
+            background-color: var(--point-color);
+            border-radius: 10px;
+            transition: width 1.5s cubic-bezier(0.1, 0.5, 0.5, 1);
+        }
+
+        .btn-skill {
+            background-color: transparent;
+            color: var(--point-color);
+            border: 1px solid var(--point-color);
+            padding: 12px 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .btn-skill:hover {
+            background-color: var(--point-color);
+            color: #fff;
+        }
+
+        /* 타임라인 로드맵 섹션 */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: var(--point-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s ease-out;
+        }
+
+        .timeline-item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item.left { left: 0; text-align: right; }
+        .timeline-item.right { left: 50%; text-align: left; }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--bg-color);
+            border: 3px solid var(--point-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .right::after { left: -8px; }
+
+        .timeline-content {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .timeline-date {
+            color: var(--point-color);
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .timeline-desc {
+            color: var(--sub-text);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">MIRAE.</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="works.html">Works</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="skills-section">
+            <h2>Core <span>Competencies</span></h2>
+            
+            <div class="skill-container">
+                <div class="skill-label">
+                    <span>AI 활용 능력 (Gemini/ChatGPT/Copilot)</span>
+                    <span>95%</span>
+                </div>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" data-width="95%"></div>
+                </div>
+            </div>
+
+            <div class="skill-container">
+                <div class="skill-label">
+                    <span>Office 자동화 (엑셀/PPT)</span>
+                    <span>90%</span>
+                </div>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" data-width="90%"></div>
+                </div>
+            </div>
+
+            <div class="skill-container">
+                <div class="skill-label">
+                    <span>데이터 분석 (Python/Tableau)</span>
+                    <span>80%</span>
+                </div>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar-fill" data-width="80%"></div>
+                </div>
+            </div>
+
+            <button class="btn-skill" onclick="animateSkills()">내 역량 확인하기</button>
+        </section>
+
+        <section class="roadmap-section">
+            <h2>Career <span>Roadmap</span></h2>
+            
+            <div class="timeline">
+                <div class="timeline-item left" id="item1">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2024.08</span>
+                        <div class="timeline-title">제1회 AX(AI 전환) 공모전</div>
+                        <p class="timeline-desc">최우수상 수상</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right" id="item2">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2025.03 ~ 2026.02</span>
+                        <div class="timeline-title">OO 기업 AI 도입 인턴</div>
+                        <p class="timeline-desc">워크플로우 자동화 기여</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left" id="item3">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Current</span>
+                        <div class="timeline-title">AI 활용 마케터</div>
+                        <p class="timeline-desc">데이터 기반 하이브리드 인재로 활동 중</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // 스킬 바 애니메이션 함수
+        function animateSkills() {
+            const bars = document.querySelectorAll('.skill-bar-fill');
+            bars.forEach(bar => {
+                const targetWidth = bar.getAttribute('data-width');
+                bar.style.width = targetWidth;
+            });
+        }
+
+        // 스크롤 시 타임라인 아이템 순차 등장 효과
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('show');
+                    }, index * 200);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

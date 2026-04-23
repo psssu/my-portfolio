@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kim Mirae | Portfolio</title>
+    <style>
+        /* 기본 스타일 및 다크모드 설정 */
+        :root {
+            --bg-color: #0a0a0a;
+            --point-color: #808b4e; /* 올리브색 포인트 */
+            --text-color: #ffffff;
+            --sub-text: #b0b0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            overflow: hidden; /* 배경 효과를 위해 스크롤 방지 */
+            height: 100vh;
+        }
+
+        /* 인터랙티브 배경 (움직이는 원형 오브젝트) */
+        .background-blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(128, 139, 78, 0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(60px);
+            transition: transform 0.2s ease-out;
+            pointer-events: none;
+        }
+
+        /* 네비게이션 바 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--point-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--sub-text);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-color);
+        }
+
+        /* 현재 페이지 표시 (Home) */
+        .nav-links a.active {
+            color: var(--point-color);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--point-color);
+        }
+
+        /* 메인 컨텐츠 레이아웃 */
+        main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 0 10%;
+            gap: 80px;
+        }
+
+        /* 사진 배치 */
+        .image-container {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        .profile-img {
+            width: 380px;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 20px;
+            filter: grayscale(20%) brightness(90%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* 타이핑 텍스트 영역 */
+        .text-container {
+            flex: 1.5;
+        }
+
+        .slogan {
+            font-size: 1.1rem;
+            color: var(--point-color);
+            margin-bottom: 15px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .typing-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.4;
+            min-height: 120px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: var(--point-color);
+            margin-left: 5px;
+            animation: blink 0.8s infinite;
+        }
+
+        /* 애니메이션 효과 */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-blob" id="blob"></div>
+
+    <nav>
+        <div class="logo">MIRAE.</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="works.html">Works</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="text-container">
+            <span class="slogan">Hybrid AI Marketer</span>
+            <h1 class="typing-text" id="typewriter"></h1>
+            <span class="cursor"></span>
+        </div>
+
+        <div class="image-container">
+            <img src="kim-mirae.png" alt="김미래" class="profile-img">
+        </div>
+    </main>
+
+    <script>
+        // 1. 타이핑 애니메이션 설정 
+        const text = "데이터로 읽고, AI로 실행하는\n하이브리드 인재, 김미래입니다.";
+        const typewriter = document.getElementById('typewriter');
+        let i = 0;
+
+        function type() {
+            if (i < text.length) {
+                if (text.charAt(i) === "\n") {
+                    typewriter.innerHTML += "<br>";
+                } else {
+                    typewriter.innerHTML += text.charAt(i);
+                }
+                i++;
+                setTimeout(type, 80);
+            }
+        }
+
+        // 2. 인터랙티브 배경 효과
+        const blob = document.getElementById('blob');
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX - 250;
+            const y = e.clientY - 250;
+            blob.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        // 페이지 로드 후 타이핑 시작
+        window.onload = type;
+    </script>
+</body>
+</html>

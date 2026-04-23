@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Works | Kim Mirae</title>
+    <style>
+        /* 기본 디자인 시스템 */
+        :root {
+            --bg-color: #0a0a0a;
+            --point-color: #808b4e;
+            --text-color: #ffffff;
+            --sub-text: #b0b0b0;
+            --card-bg: #161616;
+            --modal-overlay: rgba(0, 0, 0, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Pretendard', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 네비게이션 바 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--point-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--sub-text);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a.active {
+            color: var(--point-color);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--point-color);
+        }
+
+        /* 메인 컨텐츠 */
+        .container {
+            max-width: 1200px;
+            margin: 150px auto 100px;
+            padding: 0 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header h2 span {
+            color: var(--point-color);
+        }
+
+        /* 프로젝트 카드 그리드 */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .work-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .work-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--point-color);
+            box-shadow: 0 10px 30px rgba(128, 139, 78, 0.2);
+        }
+
+        .category {
+            font-size: 0.8rem;
+            color: var(--point-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .achievement {
+            background: rgba(128, 139, 78, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 3px solid var(--point-color);
+        }
+
+        .achievement p {
+            color: var(--point-color);
+            font-weight: 700;
+        }
+
+        /* 모달 스타일 */
+        .modal {
+            display: none; /* 기본적으로 숨김 */
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--modal-overlay);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: auto;
+            padding: 40px;
+            border: 2px solid var(--point-color);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            position: relative;
+            animation: modalFadeIn 0.4s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: var(--sub-text);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--point-color);
+        }
+
+        .modal-body h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--point-color);
+        }
+
+        .modal-body p {
+            line-height: 1.8;
+            color: var(--sub-text);
+        }
+
+        /* 버튼 스타일 */
+        .btn-open-modal {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-open-modal:hover {
+            color: var(--point-color);
+        }
+
+        @media (max-width: 968px) {
+            .works-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">MIRAE.</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="works.html" class="active">Works</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h2>Selected <span>Projects</span></h2>
+            <p>프로젝트를 클릭하여 상세 내용을 확인해보세요.</p>
+        </header>
+
+        <div class="works-grid">
+            <div class="work-card">
+                <div>
+                    <div class="category">Marketing</div>
+                    <h3 class="project-title">AI 활용 개인화 타겟 광고 캠페인</h3>
+                </div>
+                <div>
+                    <div class="achievement">
+                        <p>클릭률(CTR) 20% 상승</p>
+                    </div>
+                    <button class="btn-open-modal" onclick="openModal('project1')">자세히 보기 →</button>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <div>
+                    <div class="category">Automation</div>
+                    <h3 class="project-title">파이썬 기반 보고서 자동 생성 봇 개발</h3>
+                </div>
+                <div>
+                    <div class="achievement">
+                        <p>업무 시간 50% 단축</p>
+                    </div>
+                    <button class="btn-open-modal" onclick="openModal('project2')">자세히 보기 →</button>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <div>
+                    <div class="category">Analysis</div>
+                    <h3 class="project-title">KOSPI 시황 데이터 시각화 대시보드</h3>
+                </div>
+                <div>
+                    <div class="achievement">
+                        <p>의사결정 속도 개선</p>
+                    </div>
+                    <button class="btn-open-modal" onclick="openModal('project3')">자세히 보기 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-body" id="modalBody">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // 프로젝트 데이터 객체
+        const projectData = {
+            project1: {
+                title: "AI 활용 개인화 타겟 광고 캠페인",
+                desc: "고객의 구매 여정과 행동 데이터를 실시간으로 분석하여, Gemini API를 통해 개인별 맞춤형 광고 카피와 이미지를 자동 생성했습니다. 이를 통해 타겟팅 정확도를 높였으며, 최종적으로 클릭률(CTR) 20% 상승이라는 성과를 거두었습니다."
+            },
+            project2: {
+                title: "파이썬 기반 보고서 자동 생성 봇 개발",
+                desc: "매일 수작업으로 이루어지던 다채널 마케팅 성과 수집 및 보고서 작성을 자동화했습니다. Python 라이브러리를 활용해 데이터를 통합하고 PPT 리포트를 자동 생성하는 봇을 구축하여 팀 전체 업무 시간을 50% 단축시켰습니다."
+            },
+            project3: {
+                title: "KOSPI 시황 데이터 시각화 대시보드",
+                desc: "실시간 금융 데이터를 수집하여 Tableau와 연동한 대시보드입니다. 복잡한 지표를 직관적인 그래프로 시각화하여 마케팅 전략 수립 시 시장 상황을 즉각적으로 반영할 수 있도록 지원했습니다."
+            }
+        };
+
+        const modal = document.getElementById("projectModal");
+        const modalBody = document.getElementById("modalBody");
+
+        // 모달 열기 함수
+        function openModal(projectId) {
+            const data = projectData[projectId];
+            modalBody.innerHTML = `
+                <h3>${data.title}</h3>
+                <p>${data.desc}</p>
+            `;
+            modal.style.display = "flex";
+        }
+
+        // 모달 닫기 함수
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // 모달 바깥 영역 클릭 시 닫기
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
